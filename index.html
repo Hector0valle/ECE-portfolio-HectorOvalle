@@ -23,6 +23,7 @@
       <span class="pulse-dot"></span>
       Georgia Tech Electrical Engineering · Digital Design · PCB Design · Embedded Systems
     </div>
+
     <nav class="nav shell">
       <a href="#top" class="brand" aria-label="Hector Ovalle home">
         <span class="brand-mark">HO</span>
@@ -31,9 +32,11 @@
           <small>Electrical Engineering Portfolio</small>
         </span>
       </a>
+
       <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
         <span></span><span></span><span></span>
       </button>
+
       <div class="nav-links" id="nav-links">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
@@ -50,17 +53,21 @@
       <div class="hero-copy">
         <div class="eyebrow">BUILD · TEST · ITERATE</div>
         <h1>Electrical engineering that connects <span>design</span>, <span>debugging</span>, and real hardware.</h1>
+
         <p class="hero-lead">I’m <strong>Hector Ovalle</strong>, an Electrical Engineering student at the Georgia Institute of Technology with interests in <strong>digital design</strong>, <strong>PCB development</strong>, and <strong>embedded systems</strong>. I enjoy turning ideas into working systems and documenting the process clearly enough that someone else can learn from it too.</p>
+
         <div class="hero-actions">
           <a class="button primary" href="#projects">View projects</a>
           <a class="button secondary" href="Hector_Ovalle_Resume.pdf" target="_blank" rel="noopener">Open resume</a>
         </div>
+
         <ul class="hero-stats" aria-label="Portfolio highlights">
           <li><strong>4+</strong><span>major featured projects</span></li>
           <li><strong>GT EE</strong><span>Circuit Technology + Electronic Devices interests</span></li>
           <li><strong>Hands-on</strong><span>from RTL and schematics to lab debugging</span></li>
         </ul>
       </div>
+
       <div class="hero-visual">
         <div class="portrait-card">
           <img src="assets/hero-portrait.jpg" alt="Portrait of Hector Ovalle seated in front of a Christmas tree">
@@ -75,12 +82,16 @@
         <p class="section-kicker">01 · About Me</p>
         <h2>An engineer who likes to understand the system <em>all the way through.</em></h2>
       </div>
+
       <div class="about-grid">
         <div class="glass-card intro-card">
           <p class="large-copy">My work is driven by curiosity about how electrical systems behave in practice — not just on paper. I like tracing a design from concept to implementation, whether that means verifying logic in a processor, organizing a multi-page KiCad project, or troubleshooting a circuit on the bench with an oscilloscope.</p>
+
           <p>I began my college path at Augusta University, where I built a strong foundation in programming, math, and engineering problem solving. I later transferred to Georgia Tech to continue developing as an Electrical Engineering student. Along the way, I also worked as a computer science course assistant, which strengthened my communication skills and taught me how to explain technical ideas clearly.</p>
+
           <p>I am especially interested in the overlap between hardware and computation. The projects in this portfolio reflect that interest: processor design, PCB development, embedded sensing, and practical lab experimentation. More than anything, I want my portfolio to show that I can learn quickly, build carefully, and improve through iteration.</p>
         </div>
+
         <div class="glass-card checklist-card">
           <h3>What I bring</h3>
           <ul class="feature-list">
@@ -90,6 +101,7 @@
             <li>Comfort with technical communication, GitHub collaboration, and debugging workflows</li>
             <li>Motivation to keep building a stronger project portfolio through coursework, labs, and internships</li>
           </ul>
+
           <div class="chip-row">
             <span>Verilog / SystemVerilog</span>
             <span>KiCad</span>
@@ -112,9 +124,13 @@
         <div class="project-copy">
           <p class="project-type">Digital Design / Computer Architecture</p>
           <h3>32-bit RISC-V CPU + physical design flow</h3>
+
           <p>I designed and implemented a <strong>32-bit RISC-V CPU</strong> in Verilog/SystemVerilog as part of a digital design onboarding project. The design included the instruction fetch path, register-file interfacing, decoding logic, an ALU, branching behavior, and SRAM interaction. Supporting even a focused instruction subset required careful handling of data paths, control decisions, and immediate formats, which made the project a strong introduction to processor architecture.</p>
+
           <p>A major part of the learning came from verification and debugging. I used simulation to investigate failing behaviors, refine control logic, and validate that the CPU handled arithmetic, immediate, load/store, branch, and halt operations correctly. My supported instruction subset included <code>add</code>, <code>sub</code>, <code>addi</code>, <code>lw</code>, <code>sw</code>, <code>beq</code>, <code>sll</code>, <code>srl</code>, and <code>ebreak</code>. This project helped me understand how digital systems are built modularly and then proven through repeated testing.</p>
+
           <p>I also explored the next stage of the chip flow through a physical-design onboarding project. That work introduced synthesis, floorplanning, power planning, placement, clock-tree synthesis, and routing using industry tools. The layout-and-DRC screenshot below documents the signoff review process in Cadence Virtuoso and Pegasus, where design-rule violations must be investigated before a layout can be considered ready. Seeing the path from RTL to physical implementation gave me a fuller understanding of how logic design decisions propagate into routing and manufacturing constraints.</p>
+
           <div class="metric-grid">
             <div><span>ISA subset</span><strong>9 instructions</strong></div>
             <div><span>Flow</span><strong>RTL → Synthesis → APR</strong></div>
@@ -122,15 +138,18 @@
             <div><span>Key lesson</span><strong>Verification drives progress</strong></div>
           </div>
         </div>
+
         <div class="project-media-stack">
           <figure class="media-card lightbox-item">
             <img src="assets/riscv-architecture.svg" alt="Diagram showing the structure of a 32-bit RISC-V CPU including instruction fetch, decoder, register file, ALU, and memory interfaces">
             <figcaption>Architecture overview used to explain the CPU structure and main data/control path blocks.</figcaption>
           </figure>
+
           <figure class="media-card lightbox-item physical-design-screenshot">
             <img src="assets/cpu-physical-design-signoff.png" alt="Cadence Virtuoso routed chip_top layout beside Pegasus design-rule-check results during physical-design signoff review" loading="lazy">
             <figcaption><strong>Physical design and DRC review.</strong> My <code>chip_top</code> layout in Cadence Virtuoso, shown beside Pegasus results during signoff debugging. The screenshot captures outstanding design-rule violations being investigated rather than a DRC-clean result. Click to enlarge.</figcaption>
           </figure>
+
           <div class="glass-card code-card">
             <h4>Implementation snapshot</h4>
             <pre><code>Supported instructions
@@ -157,18 +176,24 @@ Key concepts practiced
               <img src="assets/pcb-layout.png" alt="KiCad PCB layout screenshot showing routed traces and component placement on a sensor board">
               <figcaption>PCB layout progress in KiCad, showing routing density, connectors, and placement constraints.</figcaption>
             </figure>
+
             <figure class="media-card lightbox-item">
               <img src="assets/pcb-schematic.png" alt="KiCad schematic screenshot showing RP2040 MCU support circuitry and project hierarchy">
               <figcaption>Multi-page schematic organization for the RP2040-based board and its supporting circuitry.</figcaption>
             </figure>
           </div>
         </div>
+
         <div class="project-copy">
           <p class="project-type">Electronics / PCB Design</p>
           <h3>RP2040 sensor PCB development</h3>
+
           <p>This project focused on the design of an <strong>RP2040-based sensor board</strong> intended to integrate multiple peripherals and communication interfaces. I worked through schematic organization, microcontroller support circuitry, peripheral integration, connector planning, and PCB layout challenges using KiCad. The board brought together USB connectivity, sensor interfaces, power distribution, and general embedded-system design concerns into a single workflow.</p>
+
           <p>One of the most valuable parts of this project was learning how quickly electrical decisions become layout decisions. Choosing components meant checking footprints and datasheets carefully. Organizing the schematic meant thinking about readability and future debugging. Placement and routing introduced tradeoffs around space, accessibility, signal paths, and manufacturability. The screenshots shown here are useful because they document both the logical structure of the design and the physical routing effort needed to realize it.</p>
+
           <p>The project also helped me grow as a collaborator. I worked within a shared repository, managed schematic updates, resolved file issues, and learned to document design intent so teammates could understand the board more easily. That combination of technical detail and project organization is exactly why PCB work appeals to me.</p>
+
           <div class="chip-row">
             <span>RP2040</span>
             <span>USB</span>
@@ -184,9 +209,13 @@ Key concepts practiced
         <div class="project-copy">
           <p class="project-type">Lab Work / Magnetics</p>
           <h3>Magnetic induction experiment</h3>
+
           <p>This experiment captures another side of my engineering work: understanding physical behavior through direct measurement. In this setup I worked with a coil-and-core arrangement, a breadboarded driver or measurement circuit, and oscilloscope-based observation of the resulting signals. The hardware photos are included because they show the actual bench setup and the measured waveform rather than only a summary of the result.</p>
+
           <p>The induction setup reinforced the importance of instrumentation. When you are working with real electrical behavior, the test environment matters: wiring, grounding, measurement settings, and physical arrangement all influence what you observe. The oscilloscope trace helped reveal the timing and shape of the response, while the benchtop setup made the experiment tangible and easier to reason about. Projects like this have strengthened my confidence with lab tools and reminded me that electrical engineering is just as much about interpreting measurements as it is about designing circuits.</p>
+
           <p>I chose to feature this work because it complements my other projects well. The CPU and PCB projects show structured design and implementation, while this experiment highlights practical measurement, waveform analysis, and comfort with hardware on the bench.</p>
+
           <div class="metric-grid">
             <div><span>Focus</span><strong>Measurement + interpretation</strong></div>
             <div><span>Tools</span><strong>Power supply, coil, oscilloscope</strong></div>
@@ -194,12 +223,14 @@ Key concepts practiced
             <div><span>Why it matters</span><strong>Theory meets observable behavior</strong></div>
           </div>
         </div>
+
         <div class="project-media-stack">
           <div class="image-grid two-up">
             <figure class="media-card lightbox-item">
               <img src="assets/inductor-setup.jpg" alt="Bench setup showing a coil on a magnetic core connected to a power supply and breadboard">
               <figcaption>Hands-on induction setup with coil, core, power supply connections, and support circuitry.</figcaption>
             </figure>
+
             <figure class="media-card lightbox-item">
               <img src="assets/oscilloscope.jpg" alt="Oscilloscope displaying a measured waveform for the magnetic induction setup">
               <figcaption>Oscilloscope capture used to inspect the signal behavior and evaluate the experiment.</figcaption>
@@ -217,37 +248,48 @@ Key concepts practiced
 
         <div class="runner-row">
           <div>
-            <h4>Getting the first square on screen</h4>
-            <p>The green square in my first demo photo was the first milestone. Early on, the LCD would stay on its startup logo. A lit screen told me it had power, but it gave me no indication that it had received a command from the ESP32. I used GPIO 20 to reset the display, allowed 3.5 seconds for startup, and opened the serial connection at 9600 baud on GPIO 18 and 19. Once the square appeared, I had a short test I could run whenever I needed to check the display connection.</p>
-          </div>
-          <figure class="media-card lightbox-item">
-            <img src="assets/dinosaur-runner/display-test.jpg" alt="Breadboard with the ESP32-C6, joystick, and LCD displaying a single green square">
-            <figcaption>First display demo. The green square confirmed that a drawing command from the ESP32 reached the LCD.</figcaption>
-          </figure>
-        </div>
-
-        <div class="runner-row">
-          <div>
             <h4>Turning joystick input into a jump</h4>
-            <p>I moved from drawing one shape to moving it, then used the joystick to control the character. The four direction pins use internal pull-ups. Each pin normally reads high and goes low when I press that direction. Up starts a jump, Down keeps the dinosaur crouched while it is on the ground, Left pauses the game, and Right starts a new run after a collision.</p>
-            <p>The jump code gave me a way to connect the motion on screen to a familiar physics equation. In my sketch, height in pixels is 280t − 310t², where t is the elapsed time in seconds since takeoff. Screen coordinates increase downward, so I subtract the height from the dinosaur’s standing position. When the height returns to zero, the dinosaur lands. The same drawing routine can then handle the next jump from the same ground level.</p>
+
+            <p>Once I could draw a square on the LCD, my next goal was to make a joystick press produce a jump that felt predictable. I connected the four directions to GPIO pins on the ESP32-C6 and enabled their internal pull-up resistors. With the joystick at rest, each input reads high. Pressing Up pulls its input low. That detail matters because the switch is active-low. If I treated a high reading as a press, the program would interpret an untouched joystick as a command.</p>
+
+            <p>Reading the switch tells the program when to start a jump. The shape of the jump comes from a separate calculation. My sketch records the takeoff time and uses the elapsed time in seconds to calculate the dinosaur’s height in pixels. The equation is <code>h = 280t − 310t²</code>. At takeoff, the height is zero. After about 0.45 seconds, the dinosaur reaches its peak, roughly 63 pixels above the ground. At about 0.90 seconds, it lands. On a display only 128 pixels tall, that arc covers nearly half the screen. Those numbers gave me a way to judge whether the motion I saw matched the code.</p>
+
+            <p>One detail I had to account for was the direction of the screen coordinates. On the LCD, larger vertical coordinates are farther down the screen. To make the dinosaur rise, I subtract the calculated height from its standing position. I also check whether the dinosaur is on the ground before applying the Down command. That way, pressing Down during a jump does not suddenly change the character into its crouching position in midair.</p>
           </div>
+
           <figure class="media-card lightbox-item">
             <img src="assets/dinosaur-runner/jump-code.png" alt="Arduino sketch calculating jump height from elapsed time and checking the Down input">
-            <figcaption>My Arduino sketch. The quadratic sets the jump arc, and the grounded check keeps the duck control from interrupting a jump.</figcaption>
+            <figcaption>The jump calculation converts time since takeoff into a vertical position. The grounded check determines when the player can duck.</figcaption>
           </figure>
         </div>
 
         <div class="runner-row">
           <div>
             <h4>What a score of nine shows</h4>
-            <p>In the photo, the red bird overlaps the green dinosaur and the score has stopped at nine. That moment brings several parts of the project together. The score counts seconds survived, the bird becomes eligible to appear after eight seconds, and the program checks whether the obstacle and player overlap. Ducking lowers the top of the player’s collision area so that a bird can pass overhead. After a hit, the display keeps the final score visible and prompts the player to restart.</p>
-            <h4>What I learned</h4>
-            <p>I gained practice wiring digital inputs, configuring a UART, and debugging the boundary between firmware and hardware. The most useful habit was giving each test one visible outcome. I could check a drawing command with the square before adding joystick input, and check the jump before adding an obstacle. That approach fits my interest in circuit technology because it gives me a practical way to test what happens at a pin and trace its effect through a system.</p>
+
+            <p>In the game-over photo, the red bird overlaps the green dinosaur and the LCD shows a score of nine. The score measures seconds survived, so the number tells me something about which obstacles could have appeared. The bird becomes eligible to appear after eight seconds. A bird on screen at nine seconds is consistent with that rule. The photo also captures the moment after the collision, when the score is still visible and the display tells the player how to start another run.</p>
+
+            <p>Adding the bird gave the Down direction a purpose that jumping alone could not provide. A cactus occupies space near the ground, so the player needs to get the dinosaur above it. A bird can pass over a crouching dinosaur. For that to work, the collision check has to account for the dinosaur’s current posture. If I drew a shorter dinosaur but kept checking the space occupied by the standing character, a player could duck in time, see the bird pass overhead, and still lose. Lowering the top of the collision area makes the result agree with what the player sees. After a hit, pressing Right starts another run without requiring a reset of the ESP32.</p>
           </div>
+
           <figure class="media-card lightbox-item">
-            <img src="assets/dinosaur-runner/game-over.jpg" alt="Physical LCD showing a score of nine, the dinosaur touching a red bird, and the retry prompt">
-            <figcaption>Final hardware test. The LCD shows the collision, the final score, and the joystick direction for a retry.</figcaption>
+            <img src="assets/dinosaur-runner/game-over.jpg" alt="LCD showing the red bird overlapping the dinosaur, a final score of nine, and a restart prompt">
+            <figcaption>The final score records nine seconds of play. The bird, dinosaur, and restart prompt are visible together on the physical display.</figcaption>
+          </figure>
+        </div>
+
+        <div class="runner-row">
+          <div>
+            <h4>What I learned</h4>
+
+            <p>The most useful debugging lesson came from the simplest thing I put on the screen. When the LCD stayed on its startup logo, I knew it had power, but I still had no evidence that it was receiving drawing commands from the ESP32. Getting one green square to appear gave me that evidence. It let me check the reset timing and serial connection before I had to think about joystick wiring, jump timing, or collisions. Once that test worked, I had a known starting point whenever the display behaved unexpectedly.</p>
+
+            <p>Building the runner also changed how I think about a button press. From the player’s perspective, pressing Up is one action. On the breadboard, it starts with a voltage change at a GPIO pin. The firmware interprets that change, records a time, calculates a position, and sends a drawing command over UART. A problem at any one of those steps can look like the same thing to the player: the dinosaur stays still. I came away from the project with a more specific question to ask when debugging hardware: what is the last step in that sequence that I can actually verify?</p>
+          </div>
+
+          <figure class="media-card lightbox-item">
+            <img src="assets/dinosaur-runner/display-test.jpg" alt="ESP32-C6 breadboard setup with a green square drawn on the LCD">
+            <figcaption>The first green square gave me a repeatable way to check communication between the ESP32-C6 and the LCD before running the game.</figcaption>
           </figure>
         </div>
 
@@ -264,17 +306,37 @@ Key concepts practiced
         <p class="section-kicker">03 · Career Goals</p>
         <h2>A roadmap built around <em>circuits, devices, and practical engineering growth.</em></h2>
       </div>
+
       <div class="roadmap-grid">
         <div class="glass-card roadmap-copy">
           <p class="large-copy">My long-term goal is to become an engineer who can design dependable electrical systems and contribute meaningfully to hardware-focused projects from concept through implementation.</p>
+
           <p>At Georgia Tech, I am most interested in course paths connected to <strong>Circuit Technology</strong> and <strong>Electronic Devices</strong>. Those interests fit well with the type of work I enjoy: circuits, physical hardware, embedded design, and systems that must function reliably outside the classroom. My roadmap is centered on building a stronger foundation in circuits, signals, electronics, and design tools while continuing to document project work that proves what I can do.</p>
+
           <p>In the near term, I want to keep developing tangible skills in PCB design, simulation, verification, instrumentation, and hardware/software integration. I also want to gain internship experience where I can learn professional engineering workflows and contribute to real products or technical teams. Over time, I hope to grow into an engineer who can take ownership of difficult design work, communicate clearly across teams, and mentor others as I continue learning.</p>
         </div>
+
         <div class="timeline-panel">
-          <div class="timeline-step"><span>Now</span><h3>Strengthen fundamentals</h3><p>Circuits, signals, electronics, digital systems, and stronger project execution.</p></div>
-          <div class="timeline-step"><span>Next</span><h3>Expand project depth</h3><p>Build better-documented prototypes and improve testing, iteration, and communication.</p></div>
-          <div class="timeline-step"><span>Near term</span><h3>Pursue internships</h3><p>Apply classroom knowledge in industry and learn how engineering teams deliver results.</p></div>
-          <div class="timeline-step"><span>Long term</span><h3>Lead useful hardware work</h3><p>Own design decisions, continue learning, and contribute to reliable electrical systems.</p></div>
+          <div class="timeline-step">
+            <span>Now</span>
+            <h3>Strengthen fundamentals</h3>
+            <p>Circuits, signals, electronics, digital systems, and stronger project execution.</p>
+          </div>
+          <div class="timeline-step">
+            <span>Next</span>
+            <h3>Expand project depth</h3>
+            <p>Build better-documented prototypes and improve testing, iteration, and communication.</p>
+          </div>
+          <div class="timeline-step">
+            <span>Near term</span>
+            <h3>Pursue internships</h3>
+            <p>Apply classroom knowledge in industry and learn how engineering teams deliver results.</p>
+          </div>
+          <div class="timeline-step">
+            <span>Long term</span>
+            <h3>Lead useful hardware work</h3>
+            <p>Own design decisions, continue learning, and contribute to reliable electrical systems.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -284,6 +346,7 @@ Key concepts practiced
         <p class="section-kicker">04 · Resume</p>
         <h2>A quick summary of my education, projects, experience, and <em>technical toolkit.</em></h2>
       </div>
+
       <div class="resume-top glass-card">
         <div>
           <h3>Hector Ovalle Resume</h3>
@@ -294,6 +357,7 @@ Key concepts practiced
           <a class="button primary" href="Hector_Ovalle_Resume.pdf" download>Download PDF</a>
         </div>
       </div>
+
       <div class="resume-frame glass-card">
         <iframe src="Hector_Ovalle_Resume.pdf#toolbar=1" title="Hector Ovalle resume"></iframe>
       </div>
@@ -304,18 +368,28 @@ Key concepts practiced
         <p class="section-kicker">05 · Contact</p>
         <h2>Thanks for visiting — <em>let’s connect.</em></h2>
       </div>
+
       <div class="contact-grid">
         <div class="glass-card">
           <p>If you are interested in my project work, background, or growth as an Electrical Engineering student, I would be glad to connect. I’m especially interested in conversations around internships, hardware design, embedded systems, and opportunities to keep building practical engineering experience.</p>
+
           <div class="contact-links">
             <a href="mailto:hectorovalle478@gmail.com">hectorovalle478@gmail.com</a>
             <a href="https://www.linkedin.com/in/hectorovalle77" target="_blank" rel="noopener">LinkedIn profile</a>
           </div>
         </div>
+
         <div class="glass-card mini-bio">
           <h3>Education + organizations</h3>
-          <p><strong>Georgia Institute of Technology</strong><br>B.S. in Electrical Engineering<br>Expected graduation: December 2028</p>
-          <p><strong>Organizations:</strong><br>SiliconJackets · RoboJackets · Society of Hispanic Professional Engineers</p>
+          <p>
+            <strong>Georgia Institute of Technology</strong><br>
+            B.S. in Electrical Engineering<br>
+            Expected graduation: December 2028
+          </p>
+          <p>
+            <strong>Organizations:</strong><br>
+            SiliconJackets · RoboJackets · Society of Hispanic Professional Engineers
+          </p>
         </div>
       </div>
     </section>
