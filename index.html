@@ -244,6 +244,8 @@ Key concepts practiced
           <p class="project-type">ECE 1100 · Discovery Project</p>
           <h3 id="runner-title">ESP32-C6 Dinosaur Runner</h3>
           <p class="runner-lead">I wired a joystick and a 128 × 128 color display to an ESP32-C6 and built a game around two moves: jump the cactus and duck under the bird.</p>
+
+          <p>My original pitch was to build a programmable piano with an ESP32. As I started working with the joystick and color display, I changed my project to a dinosaur runner. The part of the idea I kept was using a physical input to produce an immediate response. In the finished game, I could press Up, watch the dinosaur jump, and test whether the timing felt right as a cactus approached.</p>
         </header>
 
         <div class="runner-row">
@@ -285,6 +287,8 @@ Key concepts practiced
             <p>The most useful debugging lesson came from the simplest thing I put on the screen. When the LCD stayed on its startup logo, I knew it had power, but I still had no evidence that it was receiving drawing commands from the ESP32. Getting one green square to appear gave me that evidence. It let me check the reset timing and serial connection before I had to think about joystick wiring, jump timing, or collisions. Once that test worked, I had a known starting point whenever the display behaved unexpectedly.</p>
 
             <p>Building the runner also changed how I think about a button press. From the player’s perspective, pressing Up is one action. On the breadboard, it starts with a voltage change at a GPIO pin. The firmware interprets that change, records a time, calculates a position, and sends a drawing command over UART. A problem at any one of those steps can look like the same thing to the player: the dinosaur stays still. I came away from the project with a more specific question to ask when debugging hardware: what is the last step in that sequence that I can actually verify?</p>
+
+            <p>This project helped me understand why I’m interested in the Circuit Technology thread at Georgia Tech. I especially enjoyed figuring out what I could learn from a single pin. When I pressed the joystick, the input changed from high to low. Following that change through the firmware to a visible jump gave me a way to connect what I learned in circuits to something I could test on the breadboard.</p>
           </div>
 
           <figure class="media-card lightbox-item">
