@@ -37,6 +37,7 @@
       <div class="nav-links" id="nav-links">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#discovery">Dinosaur Runner</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#resume">Resume</a>
         <a href="#contact" class="nav-button">Contact</a>
@@ -205,6 +206,39 @@ Key concepts practiced
             </figure>
           </div>
         </div>
+      </article>
+
+      <article id="discovery" class="glass-card runner-feature" aria-labelledby="runner-title">
+        <header>
+          <p class="project-type">ECE 1100 · Discovery Project</p>
+          <h3 id="runner-title">ESP32-C6 Dinosaur Runner</h3>
+          <p class="runner-lead">I wired a joystick and a 128 × 128 color display to an ESP32-C6 and built a game around two moves: jump the cactus and duck under the bird.</p>
+        </header>
+        <div class="runner-row">
+          <div><h4>From a piano pitch to a runner</h4>
+          <p>My original pitch was a programmable piano. I wanted to press a physical button, have the ESP32 recognize it, and hear a note. What interested me most was the connection between an electrical input and a response I could experience. I kept that part of the idea and changed the output to a small screen. A dinosaur runner gave me a concrete test for the whole system. If I pushed the joystick up as a cactus approached, could I see the dinosaur leave the ground in time?</p>
+          <h4>Getting the first square on screen</h4>
+          <p>The green square in my first demo photo was the first milestone. Early on, the LCD would stay on its startup logo. A lit screen told me it had power, but it gave me no indication that it had received a command from the ESP32. I used GPIO 20 to reset the display, allowed 3.5 seconds for startup, and opened the serial connection at 9600 baud on GPIO 18 and 19. Once the square appeared, I had a short test I could run whenever I needed to check the display connection.</p></div>
+          <figure class="media-card lightbox-item"><img src="assets/dinosaur-runner/display-test.jpg" alt="Breadboard with the ESP32-C6, joystick, and LCD displaying a single green square"><figcaption>First display demo. The green square confirmed that a drawing command from the ESP32 reached the LCD.</figcaption></figure>
+        </div>
+        <div class="runner-row">
+          <div><h4>Turning joystick input into a jump</h4>
+          <p>I moved from drawing one shape to moving it, then used the joystick to control the character. The four direction pins use internal pull-ups. Each pin normally reads high and goes low when I press that direction. Up starts a jump, Down keeps the dinosaur crouched while it is on the ground, Left pauses the game, and Right starts a new run after a collision.</p>
+          <p>The jump code gave me a way to connect the motion on screen to a familiar physics equation. In my sketch, height in pixels is 280t − 310t², where t is the elapsed time in seconds since takeoff. Screen coordinates increase downward, so I subtract the height from the dinosaur’s standing position. When the height returns to zero, the dinosaur lands. The same drawing routine can then handle the next jump from the same ground level.</p></div>
+          <figure class="media-card lightbox-item"><img src="assets/dinosaur-runner/jump-code.png" alt="Arduino sketch calculating jump height from elapsed time and checking the Down input"><figcaption>My Arduino sketch. The quadratic sets the jump arc, and the grounded check keeps the duck control from interrupting a jump.</figcaption></figure>
+        </div>
+        <div class="runner-row">
+          <div><h4>What a score of nine shows</h4>
+          <p>In the photo, the red bird overlaps the green dinosaur and the score has stopped at nine. That moment brings several parts of the project together. The score counts seconds survived, the bird becomes eligible to appear after eight seconds, and the program checks whether the obstacle and player overlap. Ducking lowers the top of the player’s collision area so that a bird can pass overhead. After a hit, the display keeps the final score visible and prompts the player to restart.</p>
+          <h4>What I learned</h4>
+          <p>I gained practice wiring digital inputs, configuring a UART, and debugging the boundary between firmware and hardware. The most useful habit was giving each test one visible outcome. I could check a drawing command with the square before adding joystick input, and check the jump before adding an obstacle. That approach fits my interest in circuit technology because it gives me a practical way to test what happens at a pin and trace its effect through a system.</p></div>
+          <figure class="media-card lightbox-item"><img src="assets/dinosaur-runner/game-over.jpg" alt="Physical LCD showing a score of nine, the dinosaur touching a red bird, and the retry prompt"><figcaption>Final hardware test. The LCD shows the collision, the final score, and the joystick direction for a retry.</figcaption></figure>
+        </div>
+        <h4>Gameplay on the breadboard</h4>
+        <video controls playsinline preload="metadata" aria-label="Dinosaur Runner hardware demonstration">
+          <source src="assets/dinosaur-runner/gameplay.mp4" type="video/mp4">
+          <a href="assets/dinosaur-runner/gameplay.mp4">Open the gameplay video</a>
+        </video>
       </article>
 
       <article class="project-card reverse compact-project">

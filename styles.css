@@ -241,3 +241,14 @@ button{font:inherit}
   color:var(--accent);
   font-size:.92em;
 }
+/* Discovery Project showcase */
+.runner-feature {scroll-margin-top:8rem; padding:clamp(1.2rem,4vw,3rem); margin-top:2rem;}
+.runner-feature h3 {font:700 clamp(2rem,5vw,3.6rem)/1.05 "Space Grotesk",sans-serif; margin:.4rem 0 1rem;}
+.runner-feature h4 {font:700 1.35rem/1.25 "Space Grotesk",sans-serif; margin:1.4rem 0 .6rem;}
+.runner-feature p {max-width:66ch; line-height:1.65;}
+.runner-feature .runner-lead {font-size:1.15rem;}
+.runner-row {display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:center; gap:clamp(1rem,4vw,3rem); padding:1.6rem 0; border-bottom:1px solid var(--line);}
+.runner-row h4:first-child {margin-top:0;}
+.runner-row figure img {display:block; width:100%; height:auto; max-height:26rem; object-fit:contain;}
+.runner-feature video {display:block; width:100%; max-height:65vh; background:#050909; border-radius:12px;}
+@media(max-width:800px){.runner-row{grid-template-columns:1fr;}.runner-feature{scroll-margin-top:6rem;}}
